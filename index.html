@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Convite de Casamento</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
 
 body{
 margin:0;
-font-family:'Georgia',serif;
+font-family:'Poppins',sans-serif;
 background:linear-gradient(135deg,#001f6b,#4169E1,#0033cc);
 background-size:400% 400%;
 animation:fundoAnimado 12s ease infinite;
@@ -20,26 +22,15 @@ justify-content:center;
 overflow:hidden;
 color:#333;
 }
-  /*animacao fundo*/
-  @keyframes fundoAnimado{
+
+/* FUNDO ANIMADO */
+
+@keyframes fundoAnimado{
 0%{background-position:0% 50%;}
 50%{background-position:100% 50%;}
 100%{background-position:0% 50%;}
 }
 
-@keyframes brilhar{
-
-0%{
-transform:scale(0.6);
-opacity:0.3;
-}
-
-100%{
-transform:scale(1.4);
-opacity:1;
-}
-
-}
 /* ENVELOPE */
 
 #envelope{
@@ -70,7 +61,7 @@ color:#4169E1;
 font-size:16px;
 }
 
-/* TAMPA 3D */
+/* TAMPA */
 
 #tampa{
 position:absolute;
@@ -88,11 +79,11 @@ align-items:center;
 justify-content:center;
 }
 
-/* LOGO J&T */
+/* LOGO */
 
 #logo{
-font-size:26px;
-font-weight:bold;
+font-size:28px;
+font-family:'Great Vibes',cursive;
 color:#d4af37;
 margin-top:-50px;
 }
@@ -118,24 +109,16 @@ animation:aparecer 1s;
 }
 
 @keyframes aparecer{
-
-from{
-opacity:0;
-transform:scale(0.6);
-}
-
-to{
-opacity:1;
-transform:scale(1);
-}
-
+from{opacity:0;transform:scale(0.6);}
+to{opacity:1;transform:scale(1);}
 }
 
 /* NOMES */
 
 h1{
+font-family:'Great Vibes',cursive;
 color:#b8962e;
-font-size:28px;
+font-size:42px;
 margin:10px 0;
 }
 
@@ -172,7 +155,8 @@ font-size:15px;
 /* PERGUNTA */
 
 #pergunta{
-font-size:18px;
+font-size:20px;
+color:#001f6b;
 }
 
 /* BOTÕES */
@@ -220,16 +204,13 @@ opacity:0.9;
 }
 
 @keyframes cair{
-
-0%{
-transform:translateY(-50px) rotate(0);
+0%{transform:translateY(-50px) rotate(0);}
+100%{transform:translateY(100vh) rotate(360deg);}
 }
 
-100%{
-transform:translateY(100vh) rotate(360deg);
-}
-}
-  .estrela{
+/* ESTRELAS */
+
+.estrela{
 position:absolute;
 color:white;
 font-size:18px;
@@ -238,23 +219,15 @@ animation:brilhar 2s infinite alternate;
 }
 
 @keyframes brilhar{
-
-0%{
-transform:scale(0.6);
-opacity:0.3;
+0%{transform:scale(0.6);opacity:0.3;}
+100%{transform:scale(1.4);opacity:1;}
 }
 
-100%{
-transform:scale(1.4);
-opacity:1;
-}
-
-}
 </style>
 </head>
 
 <body>
-  
+
 <audio id="musica" loop>
 <source src="musica.mp3" type="audio/mpeg">
 </audio>
@@ -262,7 +235,7 @@ opacity:1;
 <div id="envelope" onclick="abrir()">
 
 <div id="tampa">
-<div id="logo">T&J</div>
+<div id="logo">T & J</div>
 </div>
 
 <div id="textoClique">Clique para abrir 💌</div>
@@ -284,15 +257,16 @@ Tauane Alves
 </div>
 
 <p>
-Com muito carinho queremos fazer um convite especial.
+Com muito carinho convidamos você para fazer parte
+de um dos momentos mais importantes de nossas vidas.
 </p>
 
 <h2 id="pergunta">
-Vocês aceitam ser nossas testemunhas?
+Você aceita ser nossa testemunha?
 </h2>
 
 <p>
-Será uma grande alegria ter vocês conosco nesse momento tão importante ❤️
+Sua presença tornará este momento ainda mais especial ❤️
 </p>
 
 <p>
@@ -328,7 +302,9 @@ function abrir(){
 document.getElementById("envelope").style.display="none";
 document.getElementById("convite").style.display="block";
 
-document.getElementById("musica").play();
+let musica = document.getElementById("musica");
+musica.volume = 0.6;
+musica.play();
 
 }
 
@@ -379,8 +355,8 @@ document.getElementById("contador").innerHTML =
 "Faltam " + dias + " dias e " + horas + " horas para o casamento 💒";
 
 },1000);
-  
-  /* ESTRELAS */
+
+/* ESTRELAS */
 
 for(let i=0;i<40;i++){
 let estrela=document.createElement("div");
